@@ -1,0 +1,52 @@
+/* Estilos reutilizables para todos los productos (cambiando aquí cambian todos) */
+.product-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  transition: transform .15s ease, box-shadow .15s ease;
+  background: #fff;
+}
+
+/* sombras y hover */
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* títulos y descripciones consistentes */
+.product-title {
+  font-size: 1.25rem;
+  margin-bottom: .5rem;
+}
+
+.product-desc {
+  flex: 1 1 auto;
+  margin-bottom: 1rem;
+}
+
+/* ----- Transformación: sistema de grillas a flex ----- */
+/* este contenedor sobreescribe el .row original solo para la lista de productos
+   y hace que los items actúen como flex items; así puedes controlar el wrapping */
+.product-list .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Cada columna mantiene ancho relativo pero ahora es un flex item.
+   Con esto se puede controlar visualmente la distribución (por ejemplo gap). */
+.product-list .col-sm-12,
+.product-list .col-md-6,
+.product-list .col-lg-4 {
+  display: flex;
+}
+
+/* Alineado vertical de tarjetas para que tengan la misma altura */
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive tweaks si quieres cambiar diseño en móviles */
+@media (max-width: 576px) {
+  .jumbotron { padding: 2rem 1rem; text-align:center; }
+  .footer-left, .footer-center, .footer-right { text-align:center; }
+}
